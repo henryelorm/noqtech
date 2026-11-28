@@ -1,4 +1,5 @@
 import {
+  AudioWaveform,
   BadgeCheck,
   Blocks,
   BrainCircuit,
@@ -43,6 +44,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   church: Church,
   opportunity: GraduationCap,
   lifesim: House,
+  music: AudioWaveform,
   discover: SearchCheck,
   build: CodeXml,
   launch: Rocket,

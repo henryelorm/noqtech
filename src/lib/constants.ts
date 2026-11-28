@@ -83,6 +83,29 @@ export const PROJECTS: Project[] = [
     coverIcon: 'opportunity',
   },
   {
+    slug: 'sonora-studio',
+    title: 'Sonora Studio',
+    category: 'Web app · Music production',
+    filter: 'web',
+    badge: 'Live',
+    description:
+      'A music production studio that runs entirely in the browser — compose, arrange, mix, master and export, with genre-aware generation for Afrobeats, Amapiano, Highlife and other African genres and fusions, plus an AI co-producer that proposes edits you can review and undo.',
+    tags: ['React', 'TypeScript', 'Web Audio API', 'Vite', 'AI co-producer'],
+    facts: [
+      { label: 'Genre profiles', value: '38' },
+      { label: 'Built-in effects', value: '19' },
+    ],
+    links: [{ label: 'Open the studio', href: 'https://productionsoft.vercel.app', kind: 'live' }],
+    images: [
+      {
+        src: '/projects/sonora-studio/welcome.webp',
+        alt: 'Sonora Studio start screen with session templates for Afrobeats, Amapiano, Highlife × Jazz, Hip-hop and Gospel × R&B',
+        focus: 'center',
+      },
+    ],
+    coverIcon: 'music',
+  },
+  {
     slug: 'wifi-speed-tester',
     title: 'WiFi Speed Tester',
     category: 'Mobile utility · Network diagnostics',

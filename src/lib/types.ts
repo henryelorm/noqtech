@@ -14,6 +14,7 @@ export type IconKey =
   | 'church'
   | 'opportunity'
   | 'lifesim'
+  | 'music'
   | 'discover'
   | 'build'
   | 'launch'
