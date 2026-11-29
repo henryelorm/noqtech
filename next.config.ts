@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true, // emit /about/index.html so static hosts serve clean URLs
   images: { unoptimized: true }, // the image optimizer needs a server
   env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl },
+  // Inline the (small) stylesheet into each page: removes a render-blocking request on slow connections
+  experimental: { inlineCss: true },
 };
 
 export default nextConfig;

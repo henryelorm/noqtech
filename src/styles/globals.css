@@ -1,24 +1,25 @@
 @import 'tailwindcss';
 
 /*
- * NoqTech design tokens — sourced from the Stitch "Noqtech Portfolio website" design theme
- * and the Frontend Architecture & Component Handoff (section 1).
+ * NoqTech design tokens.
+ * Brand: open-door logo (public/logo.svg) — deep blue accent, near-black base, lots of white.
  */
 @theme {
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
 
   /* Surfaces */
   --color-surface: #ffffff;
+  --color-paper: #f6f5f1; /* warm off-white for alternating sections */
   --color-surface-2: #f7f8fc;
   --color-surface-3: #f1f3f9;
 
   /* Text */
-  --color-ink: #151722;
-  --color-body: #555b6e;
-  --color-muted: #8e95a5;
+  --color-ink: #151722; /* dark base */
+  --color-body: #4a5063;
+  --color-muted: #5f6679;
 
-  /* Brand — deep blue from the open-door logo (public/logo.svg) */
+  /* Brand — deep blue from the logo */
   --color-brand: #2a2580;
   --color-brand-hover: #211d6b;
   --color-brand-active: #191656;
@@ -26,12 +27,12 @@
   --color-brand-subtle: #eeedfe;
 
   /* Borders */
-  --color-line: #e8eaf0;
-  --color-line-strong: #d5d8e2;
+  --color-line: #e6e4dd;
+  --color-line-strong: #d3d1c8;
 
   /* Status */
   --color-live-bg: #ecfdf5;
-  --color-live-text: #059669;
+  --color-live-text: #047857;
   --color-live-border: #a7f3d0;
 
   /* Radii */
@@ -41,51 +42,29 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  /* Shadows */
-  --shadow-subtle: 0 1px 3px rgba(21, 23, 34, 0.04), 0 1px 2px rgba(21, 23, 34, 0.02);
-  --shadow-card: 0 4px 14px rgba(21, 23, 34, 0.05), 0 1px 3px rgba(21, 23, 34, 0.03);
-  --shadow-dropdown: 0 10px 25px -5px rgba(21, 23, 34, 0.08), 0 8px 10px -6px rgba(21, 23, 34, 0.04);
+  /* Shadows (used sparingly) */
+  --shadow-subtle: 0 1px 2px rgba(21, 23, 34, 0.06);
+  --shadow-card: 0 10px 30px -12px rgba(21, 23, 34, 0.18);
+  --shadow-dropdown: 0 16px 40px -12px rgba(21, 23, 34, 0.22);
 
-  /* Type scale (desktop / mobile pairs from the Stitch theme) */
-  --text-display: 4.5rem;
-  --text-display--line-height: 1.08;
+  /* Display type — big, bold, sentence case */
+  --text-mega: clamp(3rem, 9vw, 8.5rem);
+  --text-mega--line-height: 0.95;
+  --text-mega--letter-spacing: -0.035em;
+  --text-hero: clamp(2.75rem, 7.2vw, 6.5rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+  --text-display: clamp(2.25rem, 5vw, 4.25rem);
+  --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 700;
-  --text-display-sm: 2.5rem;
-  --text-display-sm--line-height: 1.12;
-  --text-display-sm--letter-spacing: -0.025em;
-  --text-display-sm--font-weight: 700;
-
-  --text-h1: 3.25rem;
-  --text-h1--line-height: 1.15;
-  --text-h1--letter-spacing: -0.025em;
-  --text-h1--font-weight: 600;
-  --text-h1-sm: 2rem;
-  --text-h1-sm--line-height: 1.2;
-  --text-h1-sm--letter-spacing: -0.02em;
-  --text-h1-sm--font-weight: 600;
-
-  --text-h2: 2.375rem;
-  --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h2--font-weight: 600;
-  --text-h2-sm: 1.625rem;
-  --text-h2-sm--line-height: 1.25;
-  --text-h2-sm--letter-spacing: -0.015em;
-  --text-h2-sm--font-weight: 600;
-
-  --text-h3: 1.625rem;
-  --text-h3--line-height: 1.3;
-  --text-h3--letter-spacing: -0.015em;
-  --text-h3--font-weight: 600;
-
-  --text-body-lg: 1.1875rem;
-  --text-body-lg--line-height: 1.6;
-  --text-body-lg--letter-spacing: -0.01em;
-
-  --text-label: 0.6875rem;
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-label: 0.75rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.08em;
+  --text-label--letter-spacing: 0.06em;
   --text-label--font-weight: 600;
 }
 
@@ -98,17 +77,39 @@
     @apply bg-surface font-sans text-body antialiased;
     overflow-x: hidden;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    font-weight: 700;
+    text-wrap: balance;
+  }
   ::selection {
-    @apply bg-brand-accent text-ink;
+    @apply bg-brand text-white;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
-  /* Offset in-page anchors so the fixed header does not cover them */
   [id] {
     scroll-margin-top: 6rem;
   }
+}
+
+/*
+ * Scroll reveal: content is fully visible by default. Only once the RevealObserver has
+ * run (and motion is allowed) does html get .reveal-ready, which hides elements until
+ * they scroll into view. No JS / reduced motion => no hiding at all.
+ */
+.reveal-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

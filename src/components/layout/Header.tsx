@@ -3,37 +3,34 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { COMPANY, NAV_LINKS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { ButtonLink } from '@/components/ui/Button';
 import { Logo } from './Logo';
 
-/** Active when on the route itself or one of its children (Home only matches exactly). */
-export function isActive(pathname: string, href: string) {
+function isActive(pathname: string, href: string) {
   const path = pathname.replace(/\/$/, '') || '/';
-  return href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+  return path === href || path.startsWith(`${href}/`);
 }
 
 export function Header() {
   const pathname = usePathname();
+  const isHome = (pathname.replace(/\/$/, '') || '/') === '/';
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // Close the drawer whenever the route changes
   useEffect(() => setOpen(false), [pathname]);
 
-  // Subtle shadow once the page scrolls
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Drawer: lock scroll, focus first link, close on Escape, restore focus on close
   useEffect(() => {
     if (!open) return;
     const toggle = toggleRef.current;
@@ -48,15 +45,19 @@ export function Header() {
     };
   }, [open]);
 
+  // Transparent with white text over the homepage video; solid everywhere else
+  const overVideo = isHome && !scrolled && !open;
+
   return (
+    <>
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md transition-shadow',
-        scrolled && 'shadow-subtle',
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        overVideo ? 'bg-transparent text-white' : 'border-b border-line bg-white/95 text-ink backdrop-blur-md',
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-6 px-6 md:h-20 md:px-12">
-        <Logo />
+      <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8 md:h-20 lg:px-12">
+        <Logo inverse={overVideo} />
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => {
@@ -67,8 +68,8 @@ export function Header() {
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'text-[15px] transition-colors',
-                  active ? 'font-medium text-brand' : 'text-body hover:text-ink',
+                  'text-[15px] font-medium transition-opacity',
+                  active ? 'underline decoration-2 underline-offset-8' : 'opacity-80 hover:opacity-100',
                 )}
               >
                 {link.label}
@@ -77,68 +78,66 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <ButtonLink href={COMPANY.briefFormUrl} size="sm" className="hidden sm:inline-flex md:h-10 md:px-5">
-            Start a Project
+        <div className="flex items-center gap-2">
+          <ButtonLink href="/products" size="sm" variant={overVideo ? 'outline-light' : 'secondary'} className="hidden xl:inline-flex">
+            See our products
+          </ButtonLink>
+          <ButtonLink href="/contact" size="sm" variant={overVideo ? 'light' : 'primary'} className="hidden sm:inline-flex">
+            Start a project
           </ButtonLink>
           <button
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-controls="mobile-drawer"
+            aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface-2 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 lg:hidden"
           >
             {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer */}
+      {/*
+        Mobile menu — rendered outside <header> on purpose: the header's backdrop-filter
+        creates a containing block, which would trap this fixed panel inside the 64px bar.
+      */}
       <div
-        className={cn(
-          'fixed inset-0 top-16 z-40 bg-ink/20 transition-opacity md:top-20 lg:hidden',
-          open ? 'opacity-100' : 'pointer-events-none opacity-0',
-        )}
-        onClick={() => setOpen(false)}
-        aria-hidden="true"
-      />
-      <div
-        id="mobile-drawer"
+        id="mobile-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
         hidden={!open}
-        className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-dropdown md:top-20 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-white text-ink md:top-20 lg:hidden"
       >
-        <nav aria-label="Mobile" className="mx-auto flex max-w-[1280px] flex-col px-6 py-4 md:px-12">
-          {NAV_LINKS.map((link, i) => {
-            const active = isActive(pathname, link.href);
-            return (
-              <Link
-                key={link.href}
-                ref={i === 0 ? firstLinkRef : undefined}
-                href={link.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'flex items-center justify-between border-b border-line py-4 text-lg last:border-b-0',
-                  active ? 'font-semibold text-brand' : 'text-ink',
-                )}
-              >
-                {link.label}
-                {active && <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />}
-              </Link>
-            );
-          })}
-          <ButtonLink href={COMPANY.briefFormUrl} size="lg" fullWidth className="mt-4">
-            Start a Project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </ButtonLink>
-          <a href={`mailto:${COMPANY.email}`} className="mt-4 text-center text-sm text-body hover:text-brand">
+        <nav aria-label="Mobile" className="mx-auto flex max-w-[1320px] flex-col px-5 pb-10 pt-4 sm:px-8">
+          {NAV_LINKS.map((link, i) => (
+            <Link
+              key={link.href}
+              ref={i === 0 ? firstLinkRef : undefined}
+              onClick={() => setOpen(false)}
+              href={link.href}
+              aria-current={isActive(pathname, link.href) ? 'page' : undefined}
+              className="border-b border-line py-5 font-display text-3xl font-bold tracking-tight aria-[current=page]:text-brand"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="mt-8 flex flex-col gap-3">
+            <ButtonLink href="/contact" size="lg" fullWidth onClick={() => setOpen(false)}>
+              Start a project
+            </ButtonLink>
+            <ButtonLink href="/products" size="lg" variant="secondary" fullWidth onClick={() => setOpen(false)}>
+              See our products
+            </ButtonLink>
+          </div>
+          <a href={`mailto:${COMPANY.email}`} className="mt-6 text-center text-sm text-body underline-offset-4 hover:underline">
             {COMPANY.email}
           </a>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

@@ -1,68 +1,67 @@
 import Link from 'next/link';
-import { COMPANY, NAV_LINKS, SERVICES } from '@/lib/constants';
+import { COMPANY, PRODUCTS, SERVICES } from '@/lib/constants';
 import { Container } from '@/components/ui/Section';
+import { SocialLinks } from './SocialLinks';
 import { Logo } from './Logo';
 
-export function Footer() {
-  const year = new Date().getFullYear();
+const GROUPS = [
+  { title: 'Products', links: PRODUCTS.map((p) => ({ label: p.name, href: `/products#${p.id}` })) },
+  { title: 'Services', links: SERVICES.map((s) => ({ label: s.name, href: `/services#${s.id}` })) },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Work', href: '/our-work' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  { title: 'Legal', links: [{ label: 'Privacy policy', href: '/privacy' }] },
+];
 
+export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface-2">
-      <Container className="py-16">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Logo />
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-body">
-              {COMPANY.tagline} We turn ambitious ideas into powerful digital products.
+    <footer className="bg-ink text-white/70">
+      <Container className="py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Logo inverse />
+            <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
+              Websites, apps and management systems for organisations in {COMPANY.country} and across Africa.
             </p>
-            <p className="mt-8 text-label uppercase text-muted">Direct inquiries</p>
-            <a href={`mailto:${COMPANY.email}`} className="mt-1 inline-block font-medium text-brand hover:text-brand-hover">
-              {COMPANY.email}
-            </a>
+            <div className="mt-6 flex flex-col gap-1.5 text-[15px]">
+              <a href={`mailto:${COMPANY.email}`} className="w-fit text-white underline-offset-4 hover:underline">
+                {COMPANY.email}
+              </a>
+              <Link href="/contact" className="w-fit underline-offset-4 hover:text-white hover:underline">
+                Send us a message
+              </Link>
+            </div>
+            <SocialLinks className="mt-8" />
           </div>
 
-          <nav aria-label="Company" className="md:col-span-3">
-            <p className="text-label uppercase text-muted">Company</p>
-            <ul className="mt-4 space-y-3 text-[15px]">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-body transition-colors hover:text-ink">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a
-                  href={COMPANY.briefFormUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-body transition-colors hover:text-ink"
-                >
-                  Submit a project brief
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Services" className="md:col-span-4">
-            <p className="text-label uppercase text-muted">Services</p>
-            <ul className="mt-4 grid gap-3 text-[15px] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-              {SERVICES.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/services#${s.id}`} className="text-body transition-colors hover:text-ink">
-                    {s.shortTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
+            {GROUPS.map((g) => (
+              <nav key={g.title} aria-label={g.title}>
+                <p className="text-label uppercase text-white/60">{g.title}</p>
+                <ul className="mt-4 space-y-3 text-[15px]">
+                  {g.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="transition-colors hover:text-white">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row sm:justify-between">
           <p>
-            © {year} {COMPANY.legalName}. All rights reserved.
+            © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
           </p>
-          <p>App &amp; game studio · {COMPANY.region}</p>
+          <p>Software development company in {COMPANY.country}</p>
         </div>
       </Container>
     </footer>

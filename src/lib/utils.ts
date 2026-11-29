@@ -8,7 +8,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['display', 'display-sm', 'h1', 'h1-sm', 'h2', 'h2-sm', 'h3', 'body-lg', 'label'],
+      text: ['mega', 'hero', 'display', 'title', 'lead', 'label'],
     },
   },
 });

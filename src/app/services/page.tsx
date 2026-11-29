@@ -1,87 +1,54 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { COMPANY, SERVICES, getProject } from '@/lib/constants';
-import { Icon } from '@/components/icons';
+import { MID_CTA, SERVICES, getProduct } from '@/lib/constants';
 import { ButtonLink } from '@/components/ui/Button';
-import { Section, SectionHeader } from '@/components/ui/Section';
-import { PageHero } from '@/components/sections/PageHero';
-import { ServiceDetail } from '@/components/sections/ServiceDetail';
-import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
-import { TechStackGrid } from '@/components/sections/TechStackGrid';
-import { CTABanner } from '@/components/sections/CTABanner';
+import { PageIntro } from '@/components/sections/PageIntro';
+import { Feature } from '@/components/sections/Feature';
+import { CtaBand, HowItWorks, WhyNoqtech } from '@/components/sections/Blocks';
 
 export const metadata: Metadata = {
-  title: 'Services',
+  title: 'Services — Websites, web apps and management systems',
   description:
-    'Web, mobile, AI, enterprise software, games, backend, cloud and product design — the engineering disciplines NoqTech delivers.',
+    'Web developers in Ghana building websites, web apps and management systems for churches, schools, small businesses and NGOs. Mobile-first, light on data, with ongoing support.',
+  alternates: { canonical: './' },
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Technical capabilities & practices"
-        title="End-to-end software engineering, from idea to launch."
-        lead="From backend systems and enterprise platforms to consumer apps, AI features and games — we design, build and deploy products made to last."
-        actions={
-          <>
-            <ButtonLink href={COMPANY.briefFormUrl} size="lg">
-              Discuss Your Requirements <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href="/our-work" variant="secondary" size="lg">
-              View Our Work
-            </ButtonLink>
-          </>
-        }
-      />
+      <PageIntro kicker="Services" title="Two things, done properly." line="Websites and web apps, and management systems that take your organisation off paper and spreadsheets.">
+        <ButtonLink href="/contact" size="lg">
+          Start a project <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </ButtonLink>
+      </PageIntro>
 
-      {/* Discipline index — replaces the design's unverified metrics strip */}
-      <div className="bg-surface pb-16">
-        <div className="mx-auto max-w-[1280px] px-6 md:px-12">
-          <nav aria-label="Disciplines" className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
-            {SERVICES.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="group flex items-center gap-3 bg-surface-2 p-4 transition-colors hover:bg-white">
-                <Icon name={s.icon} className="h-4 w-4 shrink-0 text-brand" />
-                <span className="text-sm font-medium text-ink group-hover:text-brand">
-                  <span className="mr-1.5 text-muted">{s.index}</span>
-                  {s.shortTitle}
-                </span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
+      {SERVICES.map((s, i) => {
+        const example = getProduct(s.example.productId)!;
+        return (
+          <Feature
+            key={s.id}
+            id={s.id}
+            kicker="Service"
+            title={s.name}
+            headline={s.headline}
+            description={s.description}
+            list={s.includes}
+            images={example.images.slice(0, 1)}
+            reverse={i % 2 === 1}
+            tone={i % 2 === 0 ? 'paper' : 'white'}
+            footer={
+              <Link href={`/products#${example.id}`} className="inline-flex items-center gap-2 font-semibold text-brand underline-offset-4 hover:underline">
+                {s.example.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+        );
+      })}
 
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="Practice areas"
-          title="Specialised engineering disciplines."
-          aside={
-            <p className="text-[15px] leading-relaxed text-body">
-              Structured delivery from proof of concept to production, using proven architecture patterns.
-            </p>
-          }
-        />
-        <div className="space-y-6">
-          {SERVICES.map((service, i) => (
-            <ServiceDetail
-              key={service.id}
-              service={service}
-              project={service.relatedProject ? getProject(service.relatedProject) : undefined}
-              reverse={i % 2 === 1}
-            />
-          ))}
-        </div>
-      </Section>
-
-      <ProcessTimeline />
-      <TechStackGrid />
-
-      <CTABanner
-        eyebrow="Ready to engineer your solution?"
-        title="Let's build something exceptional together."
-        lead="Send us your project brief and we'll come back within 24 hours with next steps — no high-pressure sales pitch, just a real engineering conversation."
-      />
+      <HowItWorks tone="paper" />
+      <WhyNoqtech tone="white" />
+      <CtaBand line={MID_CTA} />
     </>
   );
 }
