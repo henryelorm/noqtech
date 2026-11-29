@@ -23,11 +23,12 @@ export default function ServicesPage() {
     <>
       <JsonLd data={[breadcrumbSchema([['Services', '/services/']]), ...servicesSchema()]} />
       <PageIntro
+        video="hero-network"
         kicker="Services"
         title="Modern software, built properly."
         line="Websites and web apps, management systems, mobile apps, AI, games and the cloud behind them — designed for how people in Ghana and across Africa actually work."
       >
-        <ButtonLink href="/contact" size="lg">
+        <ButtonLink href="/contact" size="lg" variant="light">
           Start a project <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </ButtonLink>
       </PageIntro>

@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([['Work', '/our-work/']])} />
-      <PageIntro kicker="Work" title="Real software, in use today." line="A closer look at what we have designed, built and launched." />
+      <PageIntro video="hero-rows" kicker="Work" title="Real software, in use today." line="A closer look at what we have designed, built and launched." />
       {FLAGSHIP_PRODUCTS.map((p, i) => (
         <Feature
           key={p.id}

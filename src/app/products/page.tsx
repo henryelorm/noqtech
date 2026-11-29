@@ -20,7 +20,7 @@ export default function ProductsPage() {
   return (
     <>
       <JsonLd data={[breadcrumbSchema([['Products', '/products/']]), productListSchema()]} />
-      <PageIntro kicker="Products" title="Software we build and run ourselves." line="Platforms, apps and games — each made for real people in Ghana and beyond." />
+      <PageIntro video="hero-rows" kicker="Products" title="Software we build and run ourselves." line="Platforms, apps and games — each made for real people in Ghana and beyond." />
       {FLAGSHIP_PRODUCTS.map((p, i) => (
         <Feature
           key={p.id}

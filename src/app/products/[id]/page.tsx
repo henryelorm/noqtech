@@ -35,13 +35,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <>
       <JsonLd data={[softwareSchema(p), breadcrumbSchema([['Products', '/products/'], [p.name, `/products/${p.id}/`]])]} />
 
-      <PageIntro kicker={p.kind} title={p.name} line={p.description}>
+      <PageIntro video="hero-rows" kicker={p.kind} title={p.name} line={p.description}>
         {p.link && (
-          <ButtonLink href={p.link.href} size="lg">
+          <ButtonLink href={p.link.href} size="lg" variant="light">
             {p.link.label}
           </ButtonLink>
         )}
-        <ButtonLink href="/contact" size="lg" variant={p.link ? 'secondary' : 'primary'}>
+        <ButtonLink href="/contact" size="lg" variant={p.link ? 'outline-light' : 'light'}>
           {p.status === 'in-development' ? 'Ask about it' : 'Talk to us'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </ButtonLink>
       </PageIntro>

@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 import { HeroVideo } from '@/components/sections/HeroVideo';
 import { ProductsShowcase, Testimonial, WhatWeBuild } from '@/components/sections/HomeBlocks';
 import { MoreProjects } from '@/components/sections/MoreProjects';
+import { ClientsBand } from '@/components/sections/ClientsBand';
 import { ClosingCta, CtaBand, HowItWorks, StatsBand, WhyNoqtech } from '@/components/sections/Blocks';
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HeroVideo />
+      <ClientsBand />
       <WhatWeBuild />
       <Testimonial />
       <HowItWorks />

@@ -6,6 +6,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { asset } from '@/lib/utils';
 import { Container, Reveal } from '@/components/ui/Section';
 import { PageIntro } from '@/components/sections/PageIntro';
+import { ClientsBand } from '@/components/sections/ClientsBand';
 import { ClosingCta, HowItWorks, WhyNoqtech } from '@/components/sections/Blocks';
 
 export const metadata: Metadata = pageMetadata({
@@ -20,16 +21,18 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbSchema([['About', '/about/']])} />
       <PageIntro
+        video="hero-network"
         kicker="About"
         title="Software for how Africa works."
         line="NoqTech Limited is a software company in Ghana. We build websites, apps and management systems for churches, schools, small businesses and NGOs that are ready to move off paper and spreadsheets."
       >
-        <ButtonLink href="/products" size="lg" variant="secondary">
+        <ButtonLink href="/products" size="lg" variant="light">
           See our products
         </ButtonLink>
       </PageIntro>
+      <ClientsBand />
 
-      <section aria-label="What we build" className="bg-surface pb-20 sm:pb-28">
+      <section aria-label="What we build" className="bg-surface py-20 sm:py-28">
         <Container>
           <Reveal className="aspect-[16/8] overflow-hidden rounded-3xl bg-ink">
             {/* Real product screens; swap for a team photo when one is available */}

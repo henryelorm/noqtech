@@ -8,7 +8,7 @@ import type { Benefit, NavLink, Product, Service, Social, Step } from './types';
 export const COMPANY = {
   name: 'NoqTech',
   legalName: 'NoqTech Limited',
-  email: 'develop@noqtech.com',
+  email: 'noqtech.official@gmail.com',
   country: 'Ghana',
   responseTime: 'within 24 hours',
   /** Web3Forms access key (public by design — it only allows sending to NoqTech's inbox) */
@@ -42,6 +42,15 @@ export const HERO = {
   headline: 'Your work, organised.',
   line: 'NoqTech builds websites, apps, AI tools and management systems for churches, schools, businesses and NGOs across Ghana and Africa.',
 };
+
+/**
+ * Organisations NoqTech has worked with. Shown as a static "Trusted by" row; with five
+ * or more, switch ClientsBand to its marquee layout (see components/sections/ClientsBand.tsx).
+ */
+export const CLIENTS = [
+  { name: 'Weshield Engineering', href: 'https://weshieldengineering.com/', logo: '/clients/weshield.webp', width: 218, height: 160 },
+  { name: 'Studio 50', href: 'https://studio50-production.up.railway.app/', logo: '/clients/studio50.webp', width: 722, height: 160 },
+];
 
 export const WHAT_WE_BUILD = [
   {

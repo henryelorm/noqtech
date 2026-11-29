@@ -5,6 +5,7 @@ import { Mail } from 'lucide-react';
 import { COMPANY } from '@/lib/constants';
 import { Container, Reveal } from '@/components/ui/Section';
 import { ContactForm } from '@/components/sections/ContactForm';
+import { PageIntro } from '@/components/sections/PageIntro';
 import { SocialLinks } from '@/components/layout/SocialLinks';
 
 export const metadata: Metadata = pageMetadata({
@@ -18,15 +19,15 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([['Contact', '/contact/']])} />
-    <section className="bg-surface pb-24 pt-32 sm:pb-32 sm:pt-44">
+      <PageIntro video="hero-network" kicker="Contact" title="Start a project." line={`Tell us what you need. We reply ${COMPANY.responseTime}.`} />
+    <section className="bg-surface py-20 sm:py-28">
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="text-label uppercase text-brand">Contact</p>
-            <h1 className="mt-5 text-hero">Start a project.</h1>
-            <p className="mt-7 max-w-md text-lead">Tell us what you need. We reply {COMPANY.responseTime}.</p>
+            <h2 className="text-title">Tell us about your project.</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed">The more you share, the better our first reply. Not sure yet? That’s fine — a few lines is enough.</p>
 
-            <div className="mt-12 space-y-8 border-t border-line pt-10">
+            <div className="mt-10 space-y-8 border-t border-line pt-10">
               <div>
                 <p className="text-sm font-semibold text-ink">Prefer email?</p>
                 <a href={`mailto:${COMPANY.email}`} className="mt-2 inline-flex items-center gap-2 text-lg font-semibold text-brand underline-offset-4 hover:underline">

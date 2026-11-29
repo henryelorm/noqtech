@@ -9,6 +9,14 @@ import { cn } from '@/lib/utils';
 import { ButtonLink } from '@/components/ui/Button';
 import { Logo } from './Logo';
 
+/** Pages that open with a dark video hero (header sits transparent over it). Privacy and 404 are light. */
+const DARK_HERO = [/^\/$/, /^\/products(\/[^/]+)?$/, /^\/services$/, /^\/our-work$/, /^\/about$/, /^\/contact$/];
+
+function hasDarkHero(pathname: string) {
+  const path = pathname.replace(/\/$/, '') || '/';
+  return DARK_HERO.some((re) => re.test(path));
+}
+
 function isActive(pathname: string, href: string) {
   const path = pathname.replace(/\/$/, '') || '/';
   return path === href || path.startsWith(`${href}/`);
@@ -16,7 +24,7 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = (pathname.replace(/\/$/, '') || '/') === '/';
+  const darkHero = hasDarkHero(pathname);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -45,8 +53,8 @@ export function Header() {
     };
   }, [open]);
 
-  // Transparent with white text over the homepage video; solid everywhere else
-  const overVideo = isHome && !scrolled && !open;
+  // Transparent with white text over dark video heroes; solid once scrolled and on light pages
+  const overVideo = darkHero && !scrolled && !open;
 
   return (
     <>
