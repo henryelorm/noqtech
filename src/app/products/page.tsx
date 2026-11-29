@@ -1,23 +1,27 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMetadata, productListSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '@/lib/constants';
+import { FLAGSHIP_PRODUCTS } from '@/lib/constants';
+import { MoreProjects } from '@/components/sections/MoreProjects';
 import { ButtonLink } from '@/components/ui/Button';
 import { PageIntro } from '@/components/sections/PageIntro';
 import { Feature } from '@/components/sections/Feature';
 import { ClosingCta } from '@/components/sections/Blocks';
 
-export const metadata: Metadata = {
-  title: 'Products — Church Management System, Sonora Studio, NoqTech Opportunities',
+export const metadata: Metadata = pageMetadata({
+  title: 'Products: church management system, music studio, apps and games',
   description:
-    'NoqTech’s products: a church management system for churches in Ghana, Sonora Studio for making music in the browser, and NoqTech Opportunities for scholarships, jobs and events.',
-  alternates: { canonical: './' },
-};
+    'NoqTech’s products: a church management system, Sonora Studio for music, NoqTech Opportunities, plus mobile apps and games built in Ghana.',
+  path: '/products/',
+});
 
 export default function ProductsPage() {
   return (
     <>
-      <PageIntro kicker="Products" title="Software we build and run ourselves." line="Three products, each made for real people in Ghana and across Africa." />
-      {PRODUCTS.map((p, i) => (
+      <JsonLd data={[breadcrumbSchema([['Products', '/products/']]), productListSchema()]} />
+      <PageIntro kicker="Products" title="Software we build and run ourselves." line="Platforms, apps and games — each made for real people in Ghana and beyond." />
+      {FLAGSHIP_PRODUCTS.map((p, i) => (
         <Feature
           key={p.id}
           id={p.id}
@@ -43,16 +47,19 @@ export default function ProductsPage() {
           }
           footer={
             <>
-              <ButtonLink href={p.link.href}>{p.link.label}</ButtonLink>
-              {p.id === 'church-management-system' && (
-                <ButtonLink href="/contact" variant="secondary">
-                  Get it for your church <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ButtonLink href={`/products/${p.id}/`}>
+                Full details<span className="sr-only"> about {p.name}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+              {p.link && (
+                <ButtonLink href={p.link.href} variant="secondary">
+                  {p.link.label}
                 </ButtonLink>
               )}
             </>
           }
         />
       ))}
+      <MoreProjects tone="paper" />
       <ClosingCta />
     </>
   );

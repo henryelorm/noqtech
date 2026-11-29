@@ -1,16 +1,21 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY } from '@/lib/constants';
 import { Container } from '@/components/ui/Section';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy policy',
-  description: 'How NoqTech handles the information you send through this website.',
-  alternates: { canonical: './' },
-};
+  description:
+    'How NoqTech handles the information you send through this website’s contact form.',
+  path: '/privacy/',
+});
 
 /* Describes only what this website actually does. Review with a legal adviser before relying on it. */
 export default function PrivacyPage() {
   return (
+    <>
+      <JsonLd data={breadcrumbSchema([['Privacy policy', '/privacy/']])} />
     <section className="bg-surface pb-24 pt-32 sm:pt-44">
       <Container className="max-w-3xl">
         <p className="text-label uppercase text-brand">Legal</p>
@@ -44,5 +49,6 @@ export default function PrivacyPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

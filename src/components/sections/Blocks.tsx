@@ -1,5 +1,6 @@
-import { ArrowRight } from 'lucide-react';
-import { BENEFITS, CLOSING, STATS, STEPS } from '@/lib/constants';
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { BENEFITS, CLOSING, COMPANY, STATS, STEPS } from '@/lib/constants';
+import { SocialLinks } from '@/components/layout/SocialLinks';
 import type { Benefit } from '@/lib/types';
 import { asset, cn } from '@/lib/utils';
 import { ButtonLink } from '@/components/ui/Button';
@@ -39,14 +40,39 @@ export function HowItWorks({ tone = 'white' }: { tone?: 'white' | 'paper' }) {
 /* ------------------------------------------------------------------ */
 /* Why NoqTech — one wide block, then two side by side                  */
 /* ------------------------------------------------------------------ */
+/** Real ways to reach the team — used in place of a photo for the support benefit. */
+function SupportPanel() {
+  return (
+    <div className="flex h-full flex-col justify-between gap-8 bg-ink p-8 text-white sm:p-10">
+      <div>
+        <p className="text-label uppercase text-white/60">Talk to the people who built it</p>
+        <a href={`mailto:${COMPANY.email}`} className="mt-4 inline-flex items-center gap-3 break-all font-display text-2xl font-bold underline-offset-4 hover:underline sm:text-3xl">
+          <Mail className="h-6 w-6 shrink-0" aria-hidden="true" /> {COMPANY.email}
+        </a>
+      </div>
+      <div className="flex items-center gap-3 text-white/80">
+        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span>We reply {COMPANY.responseTime}</span>
+      </div>
+      <div>
+        <p className="text-sm text-white/70">Or send a DM</p>
+        <SocialLinks className="mt-3" />
+      </div>
+    </div>
+  );
+}
+
 function BenefitVisual({ b, className }: { b: Benefit; className?: string }) {
+  const v = b.visual;
   return (
     <div className={cn('overflow-hidden rounded-2xl', className)}>
-      {'src' in b.visual ? (
+      {'panel' in v ? (
+        <SupportPanel />
+      ) : 'src' in v ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={asset(b.visual.src)} alt={b.visual.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={asset(v.src)} alt={v.alt} width={1600} height={1200} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       ) : (
-        <Placeholder label={b.visual.placeholder} />
+        <Placeholder label={v.placeholder} />
       )}
     </div>
   );
@@ -110,7 +136,7 @@ export function StatsBand() {
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="border-l border-white/15 pl-6">
               <dd className="font-display text-6xl font-bold tracking-tight text-white sm:text-7xl">{s.value}</dd>
-              <dt className="mt-3 text-base text-white/65">{s.label}</dt>
+              <dt className="mt-3 max-w-[26ch] text-base leading-snug text-white/70">{s.label}</dt>
             </Reveal>
           ))}
         </dl>

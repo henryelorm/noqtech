@@ -1,21 +1,24 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
-import { Placeholder } from '@/components/ui/Placeholder';
+import { asset } from '@/lib/utils';
 import { Container, Reveal } from '@/components/ui/Section';
 import { PageIntro } from '@/components/sections/PageIntro';
 import { ClosingCta, HowItWorks, WhyNoqtech } from '@/components/sections/Blocks';
 
-export const metadata: Metadata = {
-  title: 'About',
+export const metadata: Metadata = pageMetadata({
+  title: 'About NoqTech, a software company in Ghana',
   description:
-    'NoqTech Limited is a software company in Ghana building websites, apps and management systems for organisations that want to stop working on paper and spreadsheets.',
-  alternates: { canonical: './' },
-};
+    'NoqTech Limited is a software company in Ghana building websites, apps and management systems for organisations moving off paper and spreadsheets.',
+  path: '/about/',
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([['About', '/about/']])} />
       <PageIntro
         kicker="About"
         title="Software for how Africa works."
@@ -26,10 +29,20 @@ export default function AboutPage() {
         </ButtonLink>
       </PageIntro>
 
-      <section aria-label="The NoqTech team" className="bg-surface pb-20 sm:pb-28">
+      <section aria-label="What we build" className="bg-surface pb-20 sm:pb-28">
         <Container>
-          <Reveal className="aspect-[16/8] overflow-hidden rounded-3xl">
-            <Placeholder label="[Photo: the NoqTech team at work]" />
+          <Reveal className="aspect-[16/8] overflow-hidden rounded-3xl bg-ink">
+            {/* Real product screens; swap for a team photo when one is available */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset('/videos/hero-bg-poster.webp')}
+              alt="Screens from NoqTech products: the Church Management System, Sonora Studio and NoqTech Opportunities"
+              width={1600}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
           </Reveal>
           <Reveal className="mt-12 grid gap-8 lg:grid-cols-12">
             <h2 className="text-title lg:col-span-5">We stay after launch.</h2>

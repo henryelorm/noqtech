@@ -1,18 +1,23 @@
 import type { Metadata } from 'next';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Mail } from 'lucide-react';
 import { COMPANY } from '@/lib/constants';
 import { Container, Reveal } from '@/components/ui/Section';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { SocialLinks } from '@/components/layout/SocialLinks';
 
-export const metadata: Metadata = {
-  title: 'Contact — Start a project',
-  description: 'Start a project with NoqTech, a software development company in Ghana. Send us a message and we reply within 24 hours.',
-  alternates: { canonical: './' },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact NoqTech — start a project',
+  description:
+    'Start a project with NoqTech, a software development company in Ghana. Send a message through our contact form and we reply within 24 hours.',
+  path: '/contact/',
+});
 
 export default function ContactPage() {
   return (
+    <>
+      <JsonLd data={breadcrumbSchema([['Contact', '/contact/']])} />
     <section className="bg-surface pb-24 pt-32 sm:pb-32 sm:pt-44">
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -41,5 +46,6 @@ export default function ContactPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

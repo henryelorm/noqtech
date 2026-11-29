@@ -8,11 +8,9 @@ const onVercel = Boolean(process.env.VERCEL);
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (onVercel ? '' : '/noqtech');
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/`
-    : 'https://henryelorm.github.io/noqtech/');
+// SEO: both hosts declare the same official address (canonical URLs, social previews,
+// sitemap), so search engines index one copy instead of splitting ranking between two.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://noqtech.vercel.app/';
 
 const nextConfig: NextConfig = {
   output: 'export', // static HTML export; no server runtime needed on either host

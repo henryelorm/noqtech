@@ -2,12 +2,12 @@
 
 import { useState, type FormEvent } from 'react';
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from 'lucide-react';
-import { COMPANY, PRODUCTS, SERVICES } from '@/lib/constants';
+import { COMPANY, SERVICES } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const INTERESTS = [...SERVICES.map((s) => s.name), ...PRODUCTS.map((p) => p.name), 'Something else'];
+const INTERESTS = [...SERVICES.map((s) => s.name), 'One of our products', 'Something else'];
 
 const field =
   'w-full rounded-xl border border-line-strong bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-muted transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';

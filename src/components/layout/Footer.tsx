@@ -1,11 +1,14 @@
 import Link from 'next/link';
-import { COMPANY, PRODUCTS, SERVICES } from '@/lib/constants';
+import { COMPANY, FLAGSHIP_PRODUCTS, SERVICES } from '@/lib/constants';
 import { Container } from '@/components/ui/Section';
 import { SocialLinks } from './SocialLinks';
 import { Logo } from './Logo';
 
 const GROUPS = [
-  { title: 'Products', links: PRODUCTS.map((p) => ({ label: p.name, href: `/products#${p.id}` })) },
+  {
+    title: 'Products',
+    links: [...FLAGSHIP_PRODUCTS.map((p) => ({ label: p.name, href: `/products/${p.id}/` })), { label: 'Apps and games', href: '/products/#more-projects-title' }],
+  },
   { title: 'Services', links: SERVICES.map((s) => ({ label: s.name, href: `/services#${s.id}` })) },
   {
     title: 'Company',
@@ -26,7 +29,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo inverse />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
-              Websites, apps and management systems for organisations in {COMPANY.country} and across Africa.
+              Websites, apps, AI tools and management systems for organisations in {COMPANY.country} and across Africa.
             </p>
             <div className="mt-6 flex flex-col gap-1.5 text-[15px]">
               <a href={`mailto:${COMPANY.email}`} className="w-fit text-white underline-offset-4 hover:underline">

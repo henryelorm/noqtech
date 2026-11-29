@@ -20,8 +20,16 @@ export interface ProductLink {
   href: string;
 }
 
+/** Icon keys for branded covers and service cards (mapped to Lucide icons in components/icons/keys.tsx) */
+export type IconKey = 'zap' | 'shield' | 'swords' | 'house' | 'globe' | 'dashboard' | 'smartphone' | 'sparkles' | 'gamepad' | 'server' | 'pen';
+
 export interface Product {
   id: string;
+  /** flagship = the three main products; apps and games are shown in a compact grid */
+  group: 'flagship' | 'apps' | 'games';
+  status?: 'in-development';
+  /** Icon for the branded cover shown when there are no screenshots */
+  icon: IconKey;
   name: string;
   /** Short category shown above the name */
   kind: string;
@@ -36,17 +44,24 @@ export interface Product {
   /** Technologies, shown on the Work page only */
   builtWith: string[];
   images: Image[];
-  link: ProductLink;
+  link?: ProductLink;
+  /** Search result title for the product's own page */
+  seoTitle: string;
+  /** Search result description (aim for 140–160 characters) */
+  seoDescription: string;
+  /** schema.org applicationCategory */
+  schemaCategory: 'BusinessApplication' | 'MultimediaApplication' | 'EducationalApplication' | 'UtilitiesApplication' | 'SecurityApplication' | 'GameApplication';
 }
 
 export interface Service {
   id: string;
   name: string;
+  icon: IconKey;
   headline: string;
   description: string;
   includes: string[];
   /** Product that shows this service in practice */
-  example: { productId: string; label: string };
+  example?: { productId: string; label: string };
 }
 
 export interface Step {
@@ -57,7 +72,8 @@ export interface Step {
 export interface Benefit {
   title: string;
   line: string;
-  visual: Visual;
+  /** An image, a labelled placeholder, or the built-in support/contact panel */
+  visual: Visual | { panel: 'support' };
 }
 
 export interface Social {

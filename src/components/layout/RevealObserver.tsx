@@ -4,34 +4,54 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
- * Subtle scroll reveals. Elements with [data-reveal] fade up once as they enter the
+ * Subtle scroll reveals. Elements with [data-reveal] fade up once as they reach the
  * viewport. Hiding only starts after this runs (html.reveal-ready), so content is
  * always visible without JavaScript, and nothing animates for reduced-motion users.
+ *
+ * Uses a frame-throttled position check on scroll/resize rather than
+ * IntersectionObserver, which intermittently missed elements during fast scrolling
+ * and could leave sections invisible. Every pending element is checked until shown.
  */
 export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const root = document.documentElement;
-    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)')];
-    // Anything already on screen shows immediately (no flash on first paint)
-    const vh = window.innerHeight;
-    els.forEach((el) => el.getBoundingClientRect().top < vh * 0.92 && el.classList.add('is-visible'));
-    root.classList.add('reveal-ready');
+    let pending = [...document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)')];
+    let frame = 0;
 
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: '0px 0px -6% 0px', threshold: 0 },
-    );
-    els.forEach((el) => !el.classList.contains('is-visible') && io.observe(el));
-    return () => io.disconnect();
+    const check = () => {
+      frame = 0;
+      const trigger = window.innerHeight * 0.94;
+      pending = pending.filter((el) => {
+        // Anything that has reached the viewport, or been scrolled past, is shown
+        if (el.getBoundingClientRect().top < trigger) {
+          el.classList.add('is-visible');
+          return false;
+        }
+        return true;
+      });
+      if (!pending.length) detach();
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    const detach = () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('load', schedule);
+    };
+
+    check(); // reveal what is already on screen before hiding anything
+    root.classList.add('reveal-ready');
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule); // late-loading images can shift layout
+    return () => {
+      detach();
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
   return null;

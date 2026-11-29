@@ -1,14 +1,21 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/site';
+import { PRODUCTS } from '@/lib/constants';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-const ROUTES = ['', 'products/', 'services/', 'our-work/', 'about/', 'contact/', 'privacy/'];
-
+/** Every indexable page on the official domain, with the build date as last-modified. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map((r) => ({
-    url: `${SITE_URL}${r}`,
-    changeFrequency: 'monthly',
-    priority: r === '' ? 1 : r === 'privacy/' ? 0.3 : 0.8,
-  }));
+  const lastModified = new Date();
+  const pages: [string, number][] = [
+    ['/', 1],
+    ['/products/', 0.9],
+    ...PRODUCTS.map((p): [string, number] => [`/products/${p.id}/`, 0.9]),
+    ['/services/', 0.9],
+    ['/our-work/', 0.7],
+    ['/about/', 0.7],
+    ['/contact/', 0.8],
+    ['/privacy/', 0.2],
+  ];
+  return pages.map(([path, priority]) => ({ url: absoluteUrl(path), lastModified, changeFrequency: 'monthly', priority }));
 }

@@ -79,6 +79,7 @@ export function HeroVideo() {
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink/90 to-transparent" />
 
       <Container className="pb-16 pt-32 sm:pb-24">
+        <p className="mb-5 text-label uppercase text-white/75">Software development · Ghana</p>
         <h1 id="hero-title" className="max-w-[12ch] text-hero text-white">
           {HERO.headline}
         </h1>
